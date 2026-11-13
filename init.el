@@ -6575,8 +6575,12 @@ When pressed twice, make the sub/superscript roman."
 ;;; ** GAP
 
 (use-package gap-mode
-  :custom
-  (gap-executable "/opt/homebrew/bin/gap"))
+  :config
+  (cond ((eq system-type 'darwin)
+         (setq gap-executable "/opt/homebrew/bin/gap"))
+        ((eq system-type 'gnu/linux)
+         (setq gap-executable "/run/current-system/sw/bin/gap"))
+   ))
 
 (use-package ob-gap
   :vc (:url "https://github.com/Tevqoon/ob-gap")
