@@ -1,6 +1,14 @@
 \NeedsTeXFormat{LaTeX2e}
 \ProvidesPackage{js}[2021/11/14 js]
 
+% Fix tikz for dvi output for org previews
+\RequirePackage{iftex}
+\ifpdf\else
+  \ifxetex\else
+    \def\pgfsysdriver{pgfsys-dvisvgm.def}
+  \fi
+\fi
+
 % \RequirePackage[slovene]{babel}
 \RequirePackage[utf8]{inputenc}
 \RequirePackage[T1]{fontenc}
