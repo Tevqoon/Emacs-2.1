@@ -26,6 +26,11 @@
 (when (file-exists-p custom-file)
   (load custom-file))
 
+;; Clear the org persist cache - on updating latex, precompilation of latex header stopped working
+(let ((dir (expand-file-name "~/.cache/org-persist/")))
+  (when (file-directory-p dir)
+    (mapc #'delete-file (directory-files-recursively dir "\\.fmt\\'"))))
+
 (require 'package)
 (add-to-list 'package-archives '("melpa" . "https://melpa.org/packages/") t)
 (add-to-list 'package-archives '("gnu-devel" . "https://elpa.gnu.org/devel/") :append)
@@ -936,11 +941,12 @@ Preserve original point position instead of jumping to the bottom of selection."
   :commands outline-indent-minor-mode
   :custom
   (outline-indent-ellipsis " ▼")
-  :hook
-  (python-mode-hook . outline-indent-minor-mode)
-  (python-ts-mode-hook . outline-indent-minor-mode)
-  (haskell-mode-hook . outline-indent-minor-mode)
-  (neocaml-mode-hook . outline-indent-minor-mode)
+  ;; :hook
+  ;; (python-mode-hook . outline-indent-minor-mode)
+  ;; (python-ts-mode-hook . outline-indent-minor-mode)
+  ;; (haskell-mode-hook . outline-indent-minor-mode)
+  ;; (neocaml-mode-hook . outline-indent-minor-mode)
+  ;; I don't really like the folding - with narrowing it's superfluous
   )
 
 ;;; *** Better outline binds
@@ -6034,6 +6040,8 @@ When pressed twice, make the sub/superscript roman."
      ("imb" "Implied" "\\impliedby" nil nil nil t)
      ("le" "leq" "\\leq" nil nil nil t)
      ("ge" "geq" "\\geq" nil nil nil t)
+     ("les" "lesssim" "\\lesssim" nil nil nil t)
+     ("ges" "gtrsim" "\\gtrsim" nil nil nil t)
      ("ne" "neq" "\\neq" nil nil nil t)
      ("int" "int" "\\int" nil nil nil t)
 
@@ -6160,7 +6168,6 @@ When pressed twice, make the sub/superscript roman."
   (plist-put org-latex-preview-appearance-options
              :page-width 0.8)
   (setq org-latex-preview-process-default 'dvisvgm)
-
   ;; ;; Block C-n, C-p etc from opening up previews when using `org-latex-preview-mode'
   ;; (setq org-latex-preview-mode-ignored-commands
   ;;       '(next-line previous-line mwheel-scroll
@@ -6354,6 +6361,7 @@ When pressed twice, make the sub/superscript roman."
   (clojure-indent-keyword-style 'always-indent)
   (clojure-enable-indent-specs nil)
   (clojure-align-forms-automatically t)
+  :mode "\\.clj[sc]?\\'"
   ;; :hook
   ;; (clojure-mode-hook . aggressive-indent-mode)
   )
@@ -6522,20 +6530,14 @@ When pressed twice, make the sub/superscript roman."
   (gap-executable "/opt/homebrew/bin/gap"))
 
 (use-package ob-gap
-  :vc (:url "https://github.com/cjrl/babel-gap")
+  :vc (:url "https://github.com/Tevqoon/ob-gap")
+  :after org
+  :custom
+  (org-babel-gap-switches '("-q" "-b" "-A"))
   :config
-  (require 'ansi-color)
   (setq org-babel-default-header-args:gap
         '((:results . "output replace")
-          (:wrap . "example gap")))
-
-  (defun org-babel-execute:gap (body _params)
-    "Execute GAP BODY in quiet batch mode, stripping ANSI escapes and CRs."
-    (replace-regexp-in-string
-     "\r" ""
-     (ansi-color-filter-apply
-      (org-babel-eval (concat (shell-quote-argument gap-executable) " -q -b -A")
-                      body)))))
+          (:wrap . "example gap"))))
 
 ;;; * Video Trimmer
 
