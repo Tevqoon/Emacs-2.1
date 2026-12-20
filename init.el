@@ -6367,7 +6367,9 @@ When pressed twice, make the sub/superscript roman."
   racket-mode-hook
   :bind
   (:map paredit-mode-map
-	("C-c k" . paredit-copy-as-kill)))
+	("C-c k" . paredit-copy-as-kill))
+  (:map prog-mode-map
+        ("M-r" . paredit-raise-sexp)))
 
 ;;; *** Common lisp
 
