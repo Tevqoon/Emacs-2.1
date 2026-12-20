@@ -6386,7 +6386,6 @@ When pressed twice, make the sub/superscript roman."
 ;;; *** Clojure
 
 (use-package clojure-mode
-  :defer t
   :custom
   (clojure-indent-style 'always-indent)
   (clojure-indent-keyword-style 'always-indent)
@@ -6399,7 +6398,6 @@ When pressed twice, make the sub/superscript roman."
 
 (use-package cider
   :defer t
-  :mode "\\.clj[sc]?\\'"
   :custom (cider-edit-jack-in-command t))
 
 (use-package clj-refactor
