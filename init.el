@@ -4790,7 +4790,36 @@ signature, in that order."
   (elfeed-search-completion nil)
   :config
   (advice-add 'elfeed-search-clear-filter
-	      :after (lambda () (message "Clearing filter."))))
+	      :after (lambda () (message "Clearing filter.")))
+
+  (defun js/xml-text (node)
+    "Concatenate all text beneath NODE, a parsed XML tree."
+    (cond ((stringp node) node)
+          ((consp node) (mapconcat #'js/xml-text (cddr node) ""))
+          (t "")))
+
+  (defun js/xml-flatten-xhtml-titles (node)
+    "Destructively replace xhtml <title> contents in NODE with plain text."
+    (when (consp node)
+      (if (and (symbolp (car node)) (cdr node) (listp (cadr node)))
+          (progn
+            (when (and (eq (car node) 'title)
+                       (equal (alist-get 'type (cadr node)) "xhtml"))
+              (setcdr node (list (assq-delete-all 'type (copy-sequence (cadr node)))
+                                 (string-trim
+                                  (replace-regexp-in-string
+                                   "[ \t\n]+" " " (js/xml-text node))))))
+            (mapc #'js/xml-flatten-xhtml-titles (cddr node)))
+        ;; a list of sibling nodes
+        (mapc #'js/xml-flatten-xhtml-titles node))))
+
+  (defun js/elfeed-flatten-xhtml-titles (fn url xml &rest args)
+    (js/xml-flatten-xhtml-titles xml)
+    (apply fn url xml args))
+
+  (advice-add 'elfeed-entries-from-atom :around #'js/elfeed-flatten-xhtml-titles)
+
+  )
 
 ;; Note: the following function looks useless since deleting an item will just refetch it.
 ;; I'm using it for testing some RSS feeds and such.
