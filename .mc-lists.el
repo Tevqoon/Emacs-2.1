@@ -51,6 +51,7 @@
         end-of-visual-line
         eval-last-sexp
         expreg-expand
+        forward-sexp
         forward-whitespace
         god-local-mode
         god-mode-self-insert
@@ -126,6 +127,7 @@
         paredit-raise-sexp
         phi-search
         racket-insert-closing
+        surround-change
         tab-bar-duplicate-tab
         tab-to-tab-stop
         transpose-sexps
@@ -154,6 +156,7 @@
         iedit-switch-to-mc-mode
         ignore
         ivy-wgrep-change-to-wgrep-mode
+        kmacro-start-macro-or-insert-counter
         lsp-ui-doc--handle-mouse-movement
         mark-whole-buffer
         mouse-drag-mode-line

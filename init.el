@@ -6737,6 +6737,45 @@ With DRY-RUN non-nil (or a prefix arg interactively), only report what would be 
   (interactive)
   (insert 8212))
 
+(defun increment-selection (&optional n)
+  "Increment all of the numbers in selection by N (default 1).
+With a prefix argument, increment by that amount instead,
+e.g. C-u 5 M-x increment-selection, or C-u - for -1."
+  (interactive "p")
+  (unless (use-region-p)
+    (user-error "No active region"))
+  (let ((n (or n 1))
+        (end (copy-marker (region-end))))
+    (save-excursion
+      (goto-char (region-beginning))
+      (while (re-search-forward "[0-9]+" end t)
+        (let* ((digits (match-string 0))
+               (value  (+ n (string-to-number digits))))
+          ;; Keep zero-padding, so "007" becomes "008".
+          (replace-match
+           (format (concat "%0" (number-to-string (length digits)) "d") value)
+           t t))))
+    (set-marker end nil)))
+
+(defun js/tikzcd-join-empty-rows (&optional _backend)
+  "Join lone `\\\\' lines inside tikzcd environments onto the previous line.
+Turns \"A \\\\\\n\\\\\\nB\" into \"A \\\\ \\\\\\nB\".  Idempotent.
+Usable interactively or on `org-export-before-parsing-hook'."
+  (interactive)
+  (save-excursion
+    (goto-char (point-min))
+    (while (re-search-forward "\\\\begin{tikzcd}" nil t)
+      (let ((end (copy-marker
+                  (save-excursion
+                    (if (re-search-forward "\\\\end{tikzcd}" nil t)
+                        (match-beginning 0)
+                      (point-max))))))
+        (while (re-search-forward "\\\\\\\\[ \t]*\n[ \t]*\\\\\\\\[ \t]*$" end t)
+          (replace-match "\\\\ \\\\" t t)
+          (goto-char (match-beginning 0))
+          (forward-char 1))
+        (set-marker end nil)))))
+
 ;;;
 ;;; End of configuration file.
 ;;; init.el ends here
