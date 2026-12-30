@@ -6301,6 +6301,7 @@ When pressed twice, make the sub/superscript roman."
   ;; 	      ("M-p" . flymake-goto-prev-error)
   ;; 	      ("M-l" . flymake-show-buffer-diagnostics)
   ;; 	      )
+  (put 'eglot-flymake-backend 'flymake-always-safe t)
   )
 
 (use-package kanata-kbd-mode
