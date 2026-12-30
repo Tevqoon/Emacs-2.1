@@ -6432,11 +6432,7 @@ When pressed twice, make the sub/superscript roman."
   :defer t
   :mode "\\.nix\\'")
 
-(use-package direnv
-  :ensure t
-  :config
-  (direnv-mode))
-
+(use-package direnv)
 
 (use-package ob-nix
   :vc (:url "https://github.com/emacsmirror/ob-nix"))
