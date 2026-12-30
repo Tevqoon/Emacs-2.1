@@ -21,6 +21,7 @@
         c-electric-semi&comma
         c-electric-slash
         c-indent-line-or-region
+        c-electric-pound
         casual-avy-tmenu
         cdlatex-math-modify
         cdlatex-math-symbol

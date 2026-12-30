@@ -345,6 +345,8 @@ are defining or executing a macro."
   :bind (("<f1> f" . helpful-callable)
          ("<f1> v" . helpful-variable)
          ("<f1> k" . helpful-key)
+         :map prog-mode-map
+         ("<f1> j" . man)
          :map help-map
          ("p" . helpful-at-point)
 	 :map helpful-mode-map
@@ -1685,6 +1687,9 @@ folds nest: opening the innermost can leave an ancestor still closed."
 
 (defvar-local js/org-rename-buffer-enabled nil
   "Buffer-local variable to enable/disable tag updating.")
+
+(use-package emacs-conflict
+  :vc (:url "https://github.com/ibizaman/emacs-conflict"))
 
 (use-package org
   :vc (:url "https://git.savannah.gnu.org/git/emacs/org-mode.git")
@@ -6209,6 +6214,15 @@ When pressed twice, make the sub/superscript roman."
   (setq org-latex-preview-mode-update-delay 0.25))
 
 ;;; * Programming
+
+(use-package compile
+  :ensure nil
+  :hook (compilation-filter-hook . ansi-color-compilation-filter)
+  :bind
+  (("<f7>" . compile)
+   (:map prog-mode-map
+         ("<f8>" . recompile))))
+
 ;;; ** Magit and VC
 (use-package magit
   :defer t
