@@ -6326,6 +6326,7 @@ When pressed twice, make the sub/superscript roman."
   (eglot-extend-to-xref t))
 
 (use-package eglot-booster
+  :if (eq system-type 'darwin)
   :vc (:url "https://github.com/jdtsmith/eglot-booster")
   :after eglot
   :custom
