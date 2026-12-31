@@ -18,10 +18,11 @@
         c-electric-delete-forward
         c-electric-lt-gt
         c-electric-paren
+        c-electric-pound
         c-electric-semi&comma
         c-electric-slash
+        c-electric-star
         c-indent-line-or-region
-        c-electric-pound
         casual-avy-tmenu
         cdlatex-math-modify
         cdlatex-math-symbol

@@ -1617,6 +1617,7 @@ folds nest: opening the innermost can leave an ancestor still closed."
               ("C-e" . js/dired-smart-eol))
   :custom
   (wdired-use-dired-vertical-movement 'sometimes)
+  (dired-dwim-target t)
   :config
   (require 'wdired)
   (when (eq system-type 'darwin)
